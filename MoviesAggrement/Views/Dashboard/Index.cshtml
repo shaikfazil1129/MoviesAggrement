@@ -1,0 +1,41 @@
+﻿@{
+    var userRole = Context.Session.GetString("UserRole");
+}
+
+@foreach (var agreement in Model)
+{
+    <tr>
+        <td>@agreement.AgrNumber</td>
+        <td>@agreement.Status.ToString()</td>
+        <td>@agreement.AssignedUser?.Name</td>
+        <td>@agreement.CreatedDate.ToShortDateString()</td>
+        <td>@(agreement.EndDate?.ToShortDateString() ?? "")</td>
+        <td>
+            @if (userRole == "Analyst" && agreement.Status == AgreementStatus.SetUp)
+            {
+                <form asp-controller="Agreement" asp-action="SubmitForReview" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@agreement.Id" />
+                    <button type="submit" class="btn btn-sm btn-warning">Submit for Review</button>
+                </form>
+            }
+            else if (userRole == "Manager" && agreement.Status == AgreementStatus.Review)
+            {
+                <form asp-controller="Agreement" asp-action="ApproveReview" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@agreement.Id" />
+                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                </form>
+            }
+            else if (userRole == "COE" && agreement.Status == AgreementStatus.SignOff)
+            {
+                <form asp-controller="Agreement" asp-action="SignOff" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@agreement.Id" />
+                    <button type="submit" class="btn btn-sm btn-primary">Sign Off</button>
+                </form>
+                <form asp-controller="Agreement" asp-action="Revoke" method="post" style="display:inline">
+                    <input type="hidden" name="id" value="@agreement.Id" />
+                    <button type="submit" class="btn btn-sm btn-danger">Revoke</button>
+                </form>
+            }
+        </td>
+    </tr>
+}

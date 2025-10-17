@@ -1,0 +1,27 @@
+﻿@model List<MoviesAggrement.Models.Agreement>
+
+<h2>Dashboard</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Agreement Number</th>
+            <th>Status</th>
+            <th>Assigned To</th>
+            <th>Created Date</th>
+            <th>End Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var agreement in Model)
+        {
+            <tr>
+                <td>@agreement.AgrNumber</td>
+                <td>@agreement.Status.ToString()</td>
+                <td>@agreement.AssignedUser?.Name</td>
+                <td>@agreement.CreatedDate.ToShortDateString()</td>
+                <td>@(agreement.EndDate.HasValue? agreement.EndDate.Value.ToShortDateString() : "")</td>
+            </tr>
+        }
+    </tbody>
+</table>
